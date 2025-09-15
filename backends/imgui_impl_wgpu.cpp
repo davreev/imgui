@@ -55,6 +55,11 @@
     #if defined(IMGUI_IMPL_WEBGPU_BACKEND_DAWN) || defined(IMGUI_IMPL_WEBGPU_BACKEND_WGPU)
     #error neither IMGUI_IMPL_WEBGPU_BACKEND_DAWN nor IMGUI_IMPL_WEBGPU_BACKEND_WGPU may be defined if targeting emscripten!
     #endif
+
+    // WebGPU header provided by Emdawnwebgpu is consistent with Dawn backend
+    #if defined IMGUI_IMPL_WEBGPU_EMDAWNWEBGPU
+    #define IMGUI_IMPL_WEBGPU_BACKEND_DAWN
+    #endif
 #endif
 
 #ifndef IMGUI_DISABLE
